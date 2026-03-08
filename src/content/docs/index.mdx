@@ -1,0 +1,61 @@
+---
+title: "BankAPI.ve"
+description: API desarrollada en Node.js que brinda información actualizada sobre las cotizaciones, logos y códigos de bancos en Venezuela.
+template: doc
+---
+
+import { LinkButton } from '@astrojs/starlight/components';
+
+
+<div class="flex items-center gap-3 mb-4 flex-wrap">
+  <h1 class="!m-0 text-[1.75rem] sm:text-[2rem] font-bold text-slate-900 dark:text-slate-200 tracking-tight flex items-center gap-3 relative">
+    BankAPI.ve 
+    <span class="px-2.5 py-0.5 text-[0.85rem] font-semibold text-indigo-700 dark:text-indigo-200 bg-indigo-100 dark:bg-indigo-600 border border-indigo-200 dark:border-indigo-500 rounded inline-flex items-center mb-0.5">
+      Región <span class="font-bold ml-1">Venezuela</span>
+    </span>
+  </h1>
+</div>
+
+<p class="text-[1.05rem] text-slate-700 dark:text-slate-400 mb-6 leading-relaxed max-w-4xl">
+  API desarrollada en <a href="https://nodejs.org/" class="text-indigo-600 dark:text-indigo-300 hover:text-indigo-800 dark:hover:text-indigo-100 underline decoration-indigo-400 dark:decoration-indigo-500/50 underline-offset-4 transition-colors">Node.js</a> que brinda información actualizada sobre códigos de institución, logos y perfiles de los bancos en Venezuela.
+</p>
+
+<div class="flex items-center gap-2 mb-6">
+  <p class="!m-0 text-slate-700 dark:text-slate-400 text-[1.05rem]">
+    ¿Encontraste útil esta API? ¡Dejá tu ⭐ en <a href="https://github.com/tu-usuario/venezuela-banks-api" class="text-indigo-600 dark:text-indigo-300 hover:text-indigo-800 dark:hover:text-indigo-100 underline decoration-indigo-400 dark:decoration-indigo-500/50 underline-offset-4 transition-colors">GitHub</a>!
+  </p>
+</div>
+
+<div class="mb-14">
+  <LinkButton 
+    href="https://github.com/tu-usuario/venezuela-banks-api" 
+    variant="secondary" 
+    class="!bg-slate-900 dark:!bg-white !text-white dark:!text-slate-900 hover:!bg-slate-800 dark:hover:!bg-slate-100 !border-none font-semibold px-5 py-2 rounded-full transition-transform active:scale-95 flex items-center gap-2 w-max shadow sm:shadow-sm text-sm"
+  >
+    <svg xmlns="http://www.w3.org/2000/svg" class="w-5 h-5" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" fill="currentColor" stroke-linecap="round" stroke-linejoin="round">
+      <path stroke="none" d="M0 0h24v24H0z" fill="none"></path>
+      <path d="M9 19c-4.3 1.4 -4.3 -2.5 -6 -3m12 5v-3.5c0 -1 .1 -1.4 -.5 -2c2.8 -.3 5.5 -1.4 5.5 -6a4.6 4.6 0 0 0 -1.3 -3.2a4.2 4.2 0 0 0 -.1 -3.2s-1.1 -.3 -3.5 1.3a12.3 12.3 0 0 0 -6.2 0c-2.4 -1.6 -3.5 -1.3 -3.5 -1.3a4.2 4.2 0 0 0 -.1 3.2a4.6 4.6 0 0 0 -1.3 3.2c0 4.6 2.7 5.7 5.5 6c-.6 .6 -.6 1.2 -.5 2v3.5"></path>
+    </svg>
+    Ver en GitHub
+  </LinkButton>
+</div>
+
+<div class="w-full h-[1px] bg-slate-200 dark:bg-slate-800/50 my-10 hidden"></div>
+
+<h2 class="text-2xl font-bold text-slate-900 dark:text-slate-200 mb-4 border-none !pb-0 mt-8 tracking-tight">
+  Base URL
+</h2>
+
+<div class="bg-indigo-50 dark:bg-[#111110] border border-indigo-100 dark:border-slate-800 border-l-4 border-l-indigo-500 dark:border-l-indigo-600 rounded-md p-4 my-4 font-mono text-[0.95rem] text-slate-800 dark:text-indigo-200 shadow-inner font-medium">
+  https://tu-api.vercel.app<span class="text-indigo-600 dark:text-indigo-400">/api/banks</span>
+</div>
+
+<div class="w-full h-[1px] bg-slate-200 dark:bg-slate-800/50 my-10 hidden"></div>
+
+<h2 class="text-2xl font-bold text-slate-900 dark:text-slate-200 mb-4 border-none !pb-0 mt-12 tracking-tight">
+  Aviso Legal
+</h2>
+
+<p class="text-slate-700 dark:text-slate-400 leading-relaxed max-w-4xl text-[1.05rem]">
+  BankAPI.ve es un proyecto de código abierto que brinda datos de fuentes públicas. Para más información, consulta la sección de Aviso Legal en nuestro repositorio open source.
+</p>

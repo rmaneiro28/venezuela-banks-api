@@ -1,0 +1,145 @@
+@import "tailwindcss";
+
+:root {
+  /* Fonts */
+  --sl-font-system: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+  --sl-font-mono: 'JetBrains Mono', 'Fira Code', Consolas, Monaco, 'Andale Mono', 'Ubuntu Mono', monospace;
+
+  /* Basic Colors - Light Theme */
+  --sl-color-bg: #f8fafc;
+  --sl-color-bg-nav: rgba(248, 250, 252, 0.9);
+  --sl-color-bg-sidebar: #f8fafc;
+  --sl-color-text: #334155;
+  --sl-color-text-accent: #0f172a;
+  --sl-color-white: #ffffff;
+  --sl-color-black: #0f172a;
+
+  --sl-color-gray-1: #f1f5f9;
+  --sl-color-gray-2: #e2e8f0;
+  --sl-color-gray-3: #cbd5e1;
+  --sl-color-gray-4: #94a3b8;
+  --sl-color-gray-5: #64748b;
+  --sl-color-gray-6: #475569;
+
+  --sl-color-accent-low: #e0e7ff;
+  --sl-color-accent: #4f46e5;
+  --sl-color-accent-high: #312e81;
+
+  --sl-color-hairline-shade: #cbd5e1;
+  --sl-color-hairline-light: #e2e8f0;
+  --sl-color-bg-inline-code: #f1f5f9;
+
+  /* Gradient elements */
+  --sl-bg-custom-gradient:
+    radial-gradient(ellipse at top left, rgba(79, 70, 229, 0.08) 0%, transparent 40%),
+    radial-gradient(ellipse at bottom right, rgba(14, 165, 233, 0.05) 0%, transparent 40%);
+}
+
+:root[data-theme='dark'] {
+  /* Dark Theme */
+  --sl-color-bg: #111111;
+  --sl-color-bg-nav: rgba(17, 17, 17, 0.8);
+  --sl-color-bg-sidebar: #111111;
+
+  --sl-color-text: #94a3b8;
+  /* Slate 400 */
+  --sl-color-text-accent: #f8fafc;
+  --sl-color-white: #f8fafc;
+  --sl-color-black: #e2e8f0;
+
+  --sl-color-gray-1: #0f172a;
+  /* Slate 900 */
+  --sl-color-gray-2: #1e293b;
+  /* Slate 800 */
+  --sl-color-gray-3: #334155;
+  /* Slate 700 */
+  --sl-color-gray-4: #475569;
+  /* Slate 600 */
+  --sl-color-gray-5: #64748b;
+  /* Slate 500 */
+  --sl-color-gray-6: #94a3b8;
+  /* Slate 400 */
+
+  --sl-color-accent-low: #312e81;
+  /* Deep indigo */
+  --sl-color-accent: #818cf8;
+  /* Soft indigo */
+  --sl-color-accent-high: #e0e7ff;
+  /* Light indigo */
+
+  --sl-color-hairline-shade: #1f2937;
+  --sl-color-hairline-light: #374151;
+  --sl-color-bg-inline-code: #1e293b;
+
+  --sl-bg-custom-gradient:
+    radial-gradient(ellipse at top left, rgba(67, 56, 202, 0.15) 0%, transparent 40%),
+    radial-gradient(ellipse at bottom right, rgba(14, 165, 233, 0.1) 0%, transparent 40%);
+}
+
+/* Global resets for both themes */
+body {
+  background-color: var(--sl-color-bg);
+  background-image: var(--sl-bg-custom-gradient);
+  background-attachment: fixed;
+  font-family: var(--sl-font-system);
+}
+
+header.header {
+  backdrop-filter: blur(12px);
+  border-bottom: 1px solid var(--sl-color-hairline-light);
+}
+
+.sl-markdown-content h1,
+.sl-markdown-content h2,
+.sl-markdown-content h3 {
+  color: var(--sl-color-text-accent) !important;
+  font-weight: 700;
+  letter-spacing: -0.025em;
+}
+
+code {
+  font-family: var(--sl-font-mono);
+}
+
+.sl-markdown-content p,
+.sl-markdown-content li,
+.sl-markdown-content td {
+  color: var(--sl-color-text);
+}
+
+.sidebar-pane {
+  background-color: var(--sl-color-bg-sidebar) !important;
+}
+
+/* Badge Light Theme */
+:root .sl-badge.success {
+  background-color: rgba(16, 185, 129, 0.1) !important;
+  color: #059669 !important;
+  border: 1px solid rgba(16, 185, 129, 0.2) !important;
+  font-weight: 600;
+  padding: 0.125rem 0.375rem;
+  font-size: 0.75rem;
+}
+
+/* Badge Dark Theme */
+:root[data-theme='dark'] .sl-badge.success {
+  background-color: rgba(16, 185, 129, 0.1) !important;
+  color: #34d399 !important;
+  border: 1px solid rgba(16, 185, 129, 0.2) !important;
+}
+
+/* Fix Expressive Code / Markdown code blocks affected by Tailwind */
+.expressive-code pre,
+.expressive-code .frame pre {
+  background-color: #0d1117 !important;
+}
+
+:root[data-theme='light'] .expressive-code pre,
+:root[data-theme='light'] .expressive-code .frame pre {
+  background-color: #f1f5f9 !important;
+}
+
+.expressive-code .frame {
+  box-shadow: none !important;
+  border: 1px solid var(--sl-color-hairline-shade) !important;
+}

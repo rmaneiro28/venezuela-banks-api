@@ -1,0 +1,93 @@
+---
+title: Obtener Bancos
+description: Endpoint para obtener todos los bancos disponibles.
+---
+
+Este endpoint devuelve un arreglo con todos los bancos disponibles en la API de Venezuela, incluyendo sus códigos de institución, nombres completos y URLs de sus logos.
+
+<div class="flex flex-col gap-6 mt-6 mb-10">
+  <div class="flex items-center gap-3">
+    <span class="bg-emerald-100 dark:bg-[#10b981]/10 text-emerald-700 dark:text-[#34d399] border border-emerald-200 dark:border-[#10b981]/20 px-3 py-1 font-mono text-sm font-semibold rounded-md uppercase tracking-wider">
+      GET
+    </span>
+    <code class="text-slate-900 dark:text-[#e2e8f0] bg-transparent p-0 text-lg font-mono">
+      /api/banks
+    </code>
+  </div>
+</div>
+
+<div class="w-full h-[1px] bg-slate-200 dark:bg-[#1f2937]/50 my-8"></div>
+
+### Respuesta Exitosa
+
+<div class="overflow-x-auto w-full mb-8 mt-4 rounded-lg border border-slate-200 dark:border-[#1f2937] bg-white dark:bg-[#111110]">
+  <table class="w-full text-left text-sm text-slate-700 dark:text-[#94a3b8] !m-0">
+    <thead class="text-xs uppercase bg-slate-50 dark:bg-[#161b22] text-slate-500 dark:text-[#cbd5e1] border-b border-slate-200 dark:border-[#1f2937]">
+      <tr>
+        <th scope="col" class="px-6 py-3 font-semibold">Atributo</th>
+        <th scope="col" class="px-6 py-3 font-semibold">Tipo</th>
+        <th scope="col" class="px-6 py-3 font-semibold">Descripción</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr class="border-b border-slate-200 dark:border-[#1f2937]/50 hover:bg-slate-50 dark:hover:bg-[#1f2937]/30 transition-colors">
+        <td class="px-6 py-4 font-mono text-indigo-700 dark:text-[#c7d2fe]"><code class="dark:text-[#c7d2fe]">codigo_banco</code></td>
+        <td class="px-6 py-4 font-mono text-indigo-500 dark:text-[#6366f1]">string</td>
+        <td class="px-6 py-4 text-slate-600 dark:text-slate-400">Código oficial de la institución financiera asignado por la SUDEBAN.</td>
+      </tr>
+      <tr class="border-b border-slate-200 dark:border-[#1f2937]/50 hover:bg-slate-50 dark:hover:bg-[#1f2937]/30 transition-colors">
+        <td class="px-6 py-4 font-mono text-indigo-700 dark:text-[#c7d2fe]"><code class="dark:text-[#c7d2fe]">nombre_banco</code></td>
+        <td class="px-6 py-4 font-mono text-indigo-500 dark:text-[#6366f1]">string</td>
+        <td class="px-6 py-4 text-slate-600 dark:text-slate-400">Nombre comercial amigable y corto del banco.</td>
+      </tr>
+      <tr class="border-b border-slate-200 dark:border-[#1f2937]/50 hover:bg-slate-50 dark:hover:bg-[#1f2937]/30 transition-colors">
+        <td class="px-6 py-4 font-mono text-indigo-700 dark:text-[#c7d2fe]"><code class="dark:text-[#c7d2fe]">nombre_completo</code></td>
+        <td class="px-6 py-4 font-mono text-indigo-500 dark:text-[#6366f1]">string</td>
+        <td class="px-6 py-4 text-slate-600 dark:text-slate-400">Razón social legal y extendida de la entidad.</td>
+      </tr>
+      <tr class="border-b border-slate-200 dark:border-[#1f2937]/50 hover:bg-slate-50 dark:hover:bg-[#1f2937]/30 transition-colors">
+        <td class="px-6 py-4 font-mono text-indigo-700 dark:text-[#c7d2fe]"><code class="dark:text-[#c7d2fe]">nombre_corto</code></td>
+        <td class="px-6 py-4 font-mono text-indigo-500 dark:text-[#6366f1]">string</td>
+        <td class="px-6 py-4 text-slate-600 dark:text-slate-400">Abreviación popular o siglas (Ej. BDV, BNC, Bancamiga).</td>
+      </tr>
+      <tr class="border-b border-slate-200 dark:border-[#1f2937]/50 hover:bg-slate-50 dark:hover:bg-[#1f2937]/30 transition-colors">
+        <td class="px-6 py-4 font-mono text-indigo-700 dark:text-[#c7d2fe]"><code class="dark:text-[#c7d2fe]">rif</code></td>
+        <td class="px-6 py-4 font-mono text-indigo-500 dark:text-[#6366f1]">string</td>
+        <td class="px-6 py-4 text-slate-600 dark:text-slate-400">Registro de Información Fiscal (RIF) de la institución.</td>
+      </tr>
+      <tr class="border-b border-slate-200 dark:border-[#1f2937]/50 hover:bg-slate-50 dark:hover:bg-[#1f2937]/30 transition-colors">
+        <td class="px-6 py-4 font-mono text-indigo-700 dark:text-[#c7d2fe]"><code class="dark:text-[#c7d2fe]">url</code></td>
+        <td class="px-6 py-4 font-mono text-indigo-500 dark:text-[#6366f1]">string</td>
+        <td class="px-6 py-4 text-slate-600 dark:text-slate-400">Enlace web oficial a la plataforma principal del banco.</td>
+      </tr>
+      <tr class="border-b border-slate-200 dark:border-[#1f2937]/50 hover:bg-slate-50 dark:hover:bg-[#1f2937]/30 transition-colors">
+        <td class="px-6 py-4 font-mono text-indigo-700 dark:text-[#c7d2fe]"><code class="dark:text-[#c7d2fe]">logo</code></td>
+        <td class="px-6 py-4 font-mono text-indigo-500 dark:text-[#6366f1]">string</td>
+        <td class="px-6 py-4 text-slate-600 dark:text-slate-400">URL del logotipo oficial en alta resolución (usualmente .png o .jpg) extraído de su web oficial.</td>
+      </tr>
+    </tbody>
+  </table>
+</div>
+
+### Estructura JSON
+
+```json title="200 OK - application/json"
+[
+  {
+    "codigo_banco": "0102",
+    "nombre_banco": "Banco de Venezuela",
+    "nombre_completo": "Banco de Venezuela, S.A. Banco Universal",
+    "nombre_corto": "BDV",
+    "rif": "G200099976",
+    "url": "http://www.bancodevenezuela.com/",
+    "logo": "https://www.bancodevenezuela.com/wp-content/uploads/2022/07/cropped-popup-192x192.png"
+  },
+  {
+    ...
+  }
+]
+```
+
+<p class="text-[0.95rem] text-slate-700 dark:text-[#94a3b8] mt-6 italic bg-slate-100 dark:bg-[#1e293b]/50 border-l-2 border-slate-400 dark:border-[#64748b] p-3 rounded-r-md shadow-sm">
+  Nota: La respuesta es un arreglo (Array) que contiene la lista completa de bancos registrados.
+</p>

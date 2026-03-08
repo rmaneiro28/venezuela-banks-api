@@ -1,0 +1,172 @@
+---
+// ApiTester.astro
+---
+
+<div class="api-tester bg-slate-50 dark:bg-slate-900 border border-slate-200 dark:border-slate-700/50 p-6 sm:p-8 rounded-2xl shadow-xl mt-8">
+  <div class="flex items-center gap-3 mb-6">
+    <div class="p-2 bg-indigo-100 dark:bg-indigo-500/20 rounded-lg border border-indigo-200 dark:border-indigo-500/30">
+      <svg xmlns="http://www.w3.org/2000/svg" class="w-6 h-6 text-indigo-600 dark:text-indigo-400" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" fill="none" stroke-linecap="round" stroke-linejoin="round">
+        <path stroke="none" d="M0 0h24v24H0z" fill="none"></path>
+        <path d="M10 14l11 -11"></path>
+        <path d="M21 3l-6.5 18a.55 .55 0 0 1 -1 0l-3.5 -7l-7 -3.5a.55 .55 0 0 1 0 -1l18 -6.5"></path>
+      </svg>
+    </div>
+    <h3 class="!m-0 text-xl font-bold text-slate-800 dark:text-slate-100">Prueba la API en vivo</h3>
+  </div>
+  
+  <p class="text-sm text-slate-600 dark:text-slate-400 mb-6">Introduce un código bancario para traer uno específico (ej. <code>0102</code>) o déjalo en blanco para obtener la lista completa.</p>
+
+  <div class="flex flex-col sm:flex-row gap-4 mb-6">
+    <div class="relative flex-1">
+      <div class="absolute inset-y-0 left-0 flex items-center pl-3 pointer-events-none">
+        <svg xmlns="http://www.w3.org/2000/svg" class="w-5 h-5 text-slate-400 dark:text-slate-500" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" fill="none" stroke-linecap="round" stroke-linejoin="round">
+          <path stroke="none" d="M0 0h24v24H0z" fill="none"></path>
+          <path d="M10 10m-7 0a7 7 0 1 0 14 0a7 7 0 1 0 -14 0"></path>
+          <path d="M21 21l-6 -6"></path>
+        </svg>
+      </div>
+      <input 
+        type="text" 
+        id="tester-input" 
+        placeholder="Código: 0102, 0105, 0134..." 
+        class="w-full bg-white dark:bg-slate-950/50 border border-slate-300 dark:border-slate-700 rounded-xl pl-10 pr-4 py-3 text-slate-800 dark:text-slate-200 focus:outline-none focus:border-indigo-500 focus:ring-1 focus:ring-indigo-500 placeholder-slate-400 dark:placeholder-slate-600 transition-colors shadow-inner"
+      />
+    </div>
+    <button 
+      id="tester-btn" 
+      class="bg-indigo-600 hover:bg-indigo-700 dark:bg-indigo-600/90 dark:hover:bg-indigo-500 text-white font-semibold py-3 px-6 rounded-xl transition-all shadow-md dark:shadow-[0_0_15px_rgba(79,70,229,0.3)] dark:hover:shadow-[0_0_20px_rgba(79,70,229,0.5)] active:scale-95 flex items-center justify-center gap-2 border border-transparent dark:border-indigo-400/20"
+    >
+      Ejecutar GET
+    </button>
+  </div>
+
+  <div id="tester-result-container" class="hidden animate-in fade-in slide-in-from-top-4 duration-300">
+    <div class="flex items-center gap-4 mb-3">
+      <div class="text-sm font-semibold text-slate-600 dark:text-slate-400 flex items-center gap-2">
+        <div class="w-2 h-2 rounded-full bg-indigo-500 animate-pulse"></div>
+        Respuesta JSON:
+      </div>
+      <div id="tester-status" class=""></div>
+    </div>
+    
+    <div class="relative backdrop-blur-md bg-slate-100 dark:bg-black/40 border border-slate-300 dark:border-slate-700/80 rounded-xl overflow-hidden shadow-inner font-mono text-sm group">
+      <div class="absolute top-0 left-0 w-1 h-full bg-gradient-to-b from-indigo-500 to-purple-500 group-hover:block transition-all opactity-50"></div>
+      
+      <div class="absolute top-3 right-3">
+        <button id="copy-btn" class="p-2 bg-white dark:bg-slate-800/80 hover:bg-slate-100 dark:hover:bg-slate-700 border border-slate-200 dark:border-slate-600 rounded-lg text-slate-500 dark:text-slate-400 hover:text-indigo-600 dark:hover:text-white transition-colors" title="Copiar al portapapeles">
+          <svg xmlns="http://www.w3.org/2000/svg" class="w-4 h-4 hidden copy-success text-emerald-600 dark:text-emerald-400" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" fill="none" stroke-linecap="round" stroke-linejoin="round">
+            <path stroke="none" d="M0 0h24v24H0z" fill="none"></path>
+            <path d="M5 12l5 5l10 -10"></path>
+          </svg>
+          <svg xmlns="http://www.w3.org/2000/svg" class="w-4 h-4 copy-icon" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" fill="none" stroke-linecap="round" stroke-linejoin="round">
+            <path stroke="none" d="M0 0h24v24H0z" fill="none"></path>
+            <path d="M8 8m0 2a2 2 0 0 1 2 -2h8a2 2 0 0 1 2 2v8a2 2 0 0 1 -2 2h-8a2 2 0 0 1 -2 -2z"></path>
+            <path d="M16 8v-2a2 2 0 0 0 -2 -2h-8a2 2 0 0 0 -2 2v8a2 2 0 0 0 2 2h2"></path>
+          </svg>
+        </button>
+      </div>
+
+      <pre class="p-4 m-0 max-h-80 overflow-y-auto custom-scrollbar"><code id="tester-output" class="text-indigo-800 dark:text-indigo-200"></code></pre>
+    </div>
+  </div>
+</div>
+
+<style>
+  .custom-scrollbar::-webkit-scrollbar {
+    width: 8px;
+    height: 8px;
+  }
+  .custom-scrollbar::-webkit-scrollbar-track {
+    background: transparent;
+    border-radius: 8px;
+  }
+  
+  :global([data-theme='dark']) .custom-scrollbar::-webkit-scrollbar-track {
+    background: rgba(15, 23, 42, 0.5);
+  }
+
+  .custom-scrollbar::-webkit-scrollbar-thumb {
+    background: rgba(148, 163, 184, 0.5);
+    border-radius: 8px;
+  }
+  
+  :global([data-theme='dark']) .custom-scrollbar::-webkit-scrollbar-thumb {
+    background: rgba(71, 85, 105, 0.8);
+  }
+  
+  .custom-scrollbar::-webkit-scrollbar-thumb:hover {
+    background: rgba(148, 163, 184, 0.8);
+  }
+
+  :global([data-theme='dark']) .custom-scrollbar::-webkit-scrollbar-thumb:hover {
+    background: rgba(100, 116, 139, 1);
+  }
+</style>
+
+<script>
+  const btn = document.getElementById('tester-btn');
+  const input = document.getElementById('tester-input');
+  const resultContainer = document.getElementById('tester-result-container');
+  const output = document.getElementById('tester-output');
+  const statusEl = document.getElementById('tester-status');
+  const copyBtn = document.getElementById('copy-btn');
+  const copyIcon = document.querySelector('.copy-icon');
+  const copySuccess = document.querySelector('.copy-success');
+
+  let currentJsonData = '';
+
+  btn?.addEventListener('click', async () => {
+    // @ts-ignore
+    const code = input?.value.trim() || '';
+    const url = code ? `/api/banks/${code}` : '/api/banks';
+    
+    resultContainer?.classList.remove('hidden');
+    if (output) output.textContent = 'Cargando...';
+    
+    if (statusEl) {
+      statusEl.textContent = 'Enviando petición...';
+      statusEl.className = 'px-3 py-1 text-xs font-semibold rounded-full bg-yellow-100 dark:bg-yellow-900/30 text-yellow-700 dark:text-yellow-400 border border-yellow-300 dark:border-yellow-700/50 shadow-sm';
+    }
+
+    try {
+      const startTime = performance.now();
+      const response = await fetch(url);
+      const data = await response.json();
+      const endTime = performance.now();
+      const timeMs = Math.round(endTime - startTime);
+      
+      currentJsonData = JSON.stringify(data, null, 2);
+      if (output) output.textContent = currentJsonData;
+      
+      if (statusEl) {
+        statusEl.innerHTML = `<span class="flex items-center gap-2">${response.status} ${response.ok ? 'OK' : 'Error'} <span class="bg-indigo-100 dark:bg-indigo-900/50 text-indigo-700 dark:text-indigo-300 px-2 py-0.5 rounded text-[10px]">${timeMs}ms</span></span>`;
+        statusEl.className = response.ok 
+          ? 'px-3 py-1 text-xs font-semibold rounded-full bg-emerald-100 dark:bg-emerald-900/30 text-emerald-700 dark:text-emerald-400 border border-emerald-300 dark:border-emerald-700/50 shadow-sm'
+          : 'px-3 py-1 text-xs font-semibold rounded-full bg-red-100 dark:bg-red-900/30 text-red-700 dark:text-red-400 border border-red-300 dark:border-red-700/50 shadow-sm';
+      }
+    } catch (error) {
+      if (output) output.textContent = `Error de red: ${error.message}`;
+      if (statusEl) {
+        statusEl.textContent = 'Failed';
+        statusEl.className = 'px-3 py-1 text-xs font-semibold rounded-full bg-red-100 dark:bg-red-900/30 text-red-700 dark:text-red-400 border border-red-300 dark:border-red-700/50 shadow-sm';
+      }
+    }
+  });
+
+  copyBtn?.addEventListener('click', async () => {
+    if (currentJsonData) {
+      try {
+        await navigator.clipboard.writeText(currentJsonData);
+        copyIcon?.classList.add('hidden');
+        copySuccess?.classList.remove('hidden');
+        
+        setTimeout(() => {
+          copyIcon?.classList.remove('hidden');
+          copySuccess?.classList.add('hidden');
+        }, 2000);
+      } catch (err) {
+        console.error('Failed to copy text: ', err);
+      }
+    }
+  });
+</script>

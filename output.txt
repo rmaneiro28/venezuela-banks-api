@@ -1,0 +1,66 @@
+[2m23:43:24[22m [34m[content][39m Syncing content
+[2m23:43:24[22m [34m[content][39m Synced content
+[2m23:43:24[22m [34m[types][39m Generated [2m682ms[22m
+[2m23:43:24[22m [34m[build][39m output: [34m"static"[39m
+[2m23:43:24[22m [34m[build][39m mode: [34m"static"[39m
+[2m23:43:24[22m [34m[build][39m directory: [34mC:\RUBEL\Desarrollo Web\Projects\venezuela-banks-api\dist\[39m
+[2m23:43:24[22m [34m[build][39m Collecting build info...
+[2m23:43:24[22m [34m[build][39m [32m✓ Completed in 910ms.[39m
+[2m23:43:24[22m [34m[build][39m Building static entrypoints...
+[2m23:43:27[22m [34m[vite][39m [32m✓ built in 2.19s[39m
+[2m23:43:27[22m [34m[build][39m [32m✓ Completed in 2.22s.[39m
+
+[42m[30m building client (vite) [39m[49m
+[2m23:43:27[22m [34m[vite][39m transforming...
+[2m23:43:27[22m [34m[vite][39m [32m✓[39m 18 modules transformed.
+[2m23:43:27[22m [34m[vite][39m rendering chunks...
+[2m23:43:27[22m [34m[vite][39m computing gzip size...
+[2m23:43:27[22m [34m[vite][39m [2mdist/[22m[32m_astro/ec.0vx5m.js                                                             [39m[1m[2m 2.52 kB[22m[1m[22m
+[2m23:43:27[22m [34m[vite][39m [2mdist/[22m[35m_astro/ec.v4551.css                                                            [39m[1m[2m18.22 kB[22m[1m[22m[2m │ gzip:  3.96 kB[22m
+[2m23:43:27[22m [34m[vite][39m [2mdist/[22m[36m_astro/MobileTableOfContents.astro_astro_type_script_index_0_lang.hwBsy0Mo.js  [39m[1m[2m 0.67 kB[22m[1m[22m[2m │ gzip:  0.40 kB[22m
+[2m23:43:27[22m [34m[vite][39m [2mdist/[22m[36m_astro/TableOfContents.astro_astro_type_script_index_0_lang.FuRcXuRY.js        [39m[1m[2m 2.06 kB[22m[1m[22m[2m │ gzip:  0.97 kB[22m
+[2m23:43:27[22m [34m[vite][39m [2mdist/[22m[36m_astro/page.B1D-nYk3.js                                                        [39m[1m[2m 2.24 kB[22m[1m[22m[2m │ gzip:  1.01 kB[22m
+[2m23:43:27[22m [34m[vite][39m [2mdist/[22m[36m_astro/Search.astro_astro_type_script_index_0_lang.cjYDvRdi.js                 [39m[1m[2m 2.69 kB[22m[1m[22m[2m │ gzip:  1.38 kB[22m
+[2m23:43:27[22m [34m[vite][39m [2mdist/[22m[36m_astro/ui-core.D_Lfcn_I.js                                                     [39m[1m[2m72.93 kB[22m[1m[22m[2m │ gzip: 22.86 kB[22m
+[2m23:43:27[22m [34m[vite][39m [32m✓ built in 273ms[39m
+
+[42m[30m generating static routes [39m[49m
+[2m23:43:27[22m [32m▶[39m @astrojs/starlight/routes/static/404.astro
+[2m23:43:27[22m   [34m└─[39m [2m/404.html[22mEntry docs → 404 was not found.
+ [2m(+21ms)[22m 
+[2m23:43:27[22m [35mλ[39m src/pages/api/banks/[code].js
+[2m23:43:27[22m   [34m├─[39m [2m/api/banks/0102[22m [2m(+4ms)[22m 
+[2m23:43:27[22m   [34m├─[39m [2m/api/banks/0104[22m [2m(+2ms)[22m 
+[2m23:43:27[22m   [34m├─[39m [2m/api/banks/0105[22m [2m(+2ms)[22m 
+[2m23:43:27[22m   [34m├─[39m [2m/api/banks/0108[22m [2m(+2ms)[22m 
+[2m23:43:27[22m   [34m├─[39m [2m/api/banks/0114[22m [2m(+3ms)[22m 
+[2m23:43:27[22m   [34m├─[39m [2m/api/banks/0115[22m [2m(+2ms)[22m 
+[2m23:43:27[22m   [34m├─[39m [2m/api/banks/0128[22m [2m(+8ms)[22m 
+[2m23:43:27[22m   [34m├─[39m [2m/api/banks/0134[22m [2m(+5ms)[22m 
+[2m23:43:27[22m   [34m├─[39m [2m/api/banks/0137[22m [2m(+4ms)[22m 
+[2m23:43:27[22m   [34m├─[39m [2m/api/banks/0138[22m [2m(+3ms)[22m 
+[2m23:43:27[22m   [34m├─[39m [2m/api/banks/0146[22m [2m(+3ms)[22m 
+[2m23:43:27[22m   [34m├─[39m [2m/api/banks/0151[22m [2m(+2ms)[22m 
+[2m23:43:27[22m   [34m├─[39m [2m/api/banks/0156[22m [2m(+2ms)[22m 
+[2m23:43:27[22m   [34m├─[39m [2m/api/banks/0157[22m [2m(+2ms)[22m 
+[2m23:43:27[22m   [34m├─[39m [2m/api/banks/0163[22m [2m(+7ms)[22m 
+[2m23:43:27[22m   [34m├─[39m [2m/api/banks/0168[22m [2m(+3ms)[22m 
+[2m23:43:27[22m   [34m├─[39m [2m/api/banks/0169[22m [2m(+4ms)[22m 
+[2m23:43:27[22m   [34m├─[39m [2m/api/banks/0171[22m [2m(+3ms)[22m 
+[2m23:43:27[22m   [34m├─[39m [2m/api/banks/0172[22m [2m(+2ms)[22m 
+[2m23:43:27[22m   [34m├─[39m [2m/api/banks/0174[22m [2m(+2ms)[22m 
+[2m23:43:27[22m   [34m├─[39m [2m/api/banks/0175[22m [2m(+2ms)[22m 
+[2m23:43:27[22m   [34m├─[39m [2m/api/banks/0177[22m [2m(+2ms)[22m 
+[2m23:43:27[22m   [34m├─[39m [2m/api/banks/0178[22m [2m(+2ms)[22m 
+[2m23:43:27[22m   [34m├─[39m [2m/api/banks/0191[22m [2m(+2ms)[22m 
+[2m23:43:27[22m   [34m└─[39m [2m/api/banks/0601[22m [2m(+2ms)[22m 
+[2m23:43:27[22m [35mλ[39m src/pages/api/banks.js
+[2m23:43:27[22m   [34m└─[39m [2m/api/banks[22mEISDIR: illegal operation on a directory, open 'C:\RUBEL\Desarrollo Web\Projects\venezuela-banks-api\dist\api\banks'
+  [1mLocation:[22m
+    [4mC:\RUBEL\Desarrollo Web\Projects\venezuela-banks-api\node_modules\astro\dist\core\build\generate.js:425:3[24m
+  [1mStack trace:[22m
+[2m    at async open (node:internal/fs/promises:639:25)
+    at async generatePath (file:///C:/RUBEL/Desarrollo%20Web/Projects/venezuela-banks-api/node_modules/astro/dist/core/build/generate.js:425:3)
+    at async generatePage (file:///C:/RUBEL/Desarrollo%20Web/Projects/venezuela-banks-api/node_modules/astro/dist/core/build/generate.js:195:9)
+    at async staticBuild (file:///C:/RUBEL/Desarrollo%20Web/Projects/venezuela-banks-api/node_modules/astro/dist/core/build/static-build.js:87:5)
+    at async AstroBuilder.run (file:///C:/RUBEL/Desarrollo%20Web/Projects/venezuela-banks-api/node_modules/astro/dist/core/build/index.js:188:7)[22m
